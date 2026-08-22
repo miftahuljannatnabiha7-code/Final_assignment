@@ -15,7 +15,32 @@ function display(data) {
     allMeals = data.meals ;
     var oldCOntent = document.getElementById("displayArea") ;
 
-    
+    var limit = 5;
+
+    if (data.meals.length < 5) {
+        limit = data.meals.length ;
+    }
+
+    for (var i = 0 ; i < data.meals.length; i++) {
+        var newDiv = document.createElement("div");
+
+        newDiv.innerHTML = `<img scr = "${data.meals[i].strMealThumb}" width = "200">
+                            <h2>${data.meals[i].strMeal} </h2>
+                            <p>Meal ID : ${data.meals[i].idMeal} </p>
+
+
+        
+        
+        
+        
+        
+        `
+
+
+
+
+    }
+
 }
 
 
