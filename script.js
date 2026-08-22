@@ -2,7 +2,7 @@ var allMeals = [];
 
 function connect() { 
     var search = document.getElementById("searchTerm").value;
-    var url = `www.themealdb.com/api/json/v1/1/search.php?s=${search}`;
+    var url = `https://www.themealdb.com/api/json/v1/1/search.php?s=${search}`;
 
 
     document.getElementById("displayArea").innerHTML = "" ;
@@ -32,7 +32,7 @@ function display(data) {
     for (var i = 0 ; i < limit; i++) {
         var newDiv = document.createElement("div");
 
-        newDiv.innerHTML = `<img scr = "${data.meals[i].strMealThumb}" width = "200">
+        newDiv.innerHTML = `<img src = "${data.meals[i].strMealThumb}" width = "200">
                             <h2>${data.meals[i].strMeal} </h2>
                             <p>Meal ID : ${data.meals[i].idMeal} </p>
                             <p> Meal Title : ${data.meals[i].strMeal} </p>
@@ -49,13 +49,13 @@ function display(data) {
 }
 
 function showAll() {
-    var oldContent = document.getElementByID("displayArea") ;
+    var oldContent = document.getElementById("displayArea") ;
     oldContent.innerHTML = "" ;
 
     for (var i = 0; i < allMeals.length; i++) {
         var newDiv = document.createElement("div");
 
-        newDiv.innerHTML = `<img scr = "${allMeals[i].strMealThumb}" width = "200">
+        newDiv.innerHTML = `<img src = "${allMeals[i].strMealThumb}" width = "200">
                             <h2>${allMeals[i].strMeal} </h2>
                             <p> Meal ID : ${allMeals[i].idMeal} </p>
                             <p> Meal Title : ${allMeals[i].strMeal} </p>
