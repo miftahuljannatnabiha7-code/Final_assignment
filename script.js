@@ -1,8 +1,11 @@
-var allMeals = []
+var allMeals = [];
 
 function connect() { 
     var search = document.getElementById("searchTerm").value;
     var url = `www.themealdb.com/api/json/v1/1/search.php?s=${search}`;
+
+
+    document.getElementById("displayArea").innerHTML = "" ;
 
     fetch(url)
     .then(res => res.json())
@@ -15,13 +18,18 @@ function display(data) {
     allMeals = data.meals ;
     var oldContent = document.getElementById("displayArea") ;
 
+    if (data.meals == null) {
+        oldContent.innerHTML = "No meals data found" ;
+        return ;
+    }
+
     var limit = 5;
 
     if (data.meals.length < 5) {
         limit = data.meals.length ;
     }
 
-    for (var i = 0 ; i < data.meals.length; i++) {
+    for (var i = 0 ; i < limit; i++) {
         var newDiv = document.createElement("div");
 
         newDiv.innerHTML = `<img scr = "${data.meals[i].strMealThumb}" width = "200">
@@ -56,6 +64,7 @@ function showAll() {
                             oldContent.appendChild(newDiv) ;
     }
 
+    document.getElementById("showAll").style.display = "none" ;
 }
 
 
