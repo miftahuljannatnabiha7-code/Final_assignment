@@ -13,7 +13,7 @@ function connect() {
 function display(data) {
 
     allMeals = data.meals ;
-    var oldCOntent = document.getElementById("displayArea") ;
+    var oldContent = document.getElementById("displayArea") ;
 
     var limit = 5;
 
@@ -27,18 +27,33 @@ function display(data) {
         newDiv.innerHTML = `<img scr = "${data.meals[i].strMealThumb}" width = "200">
                             <h2>${data.meals[i].strMeal} </h2>
                             <p>Meal ID : ${data.meals[i].idMeal} </p>
+                            <p> Meal Title : ${data.meals[i].strMeal} </p>
+                            <p> Cooking Instruction : ${data.meals[i].strInstructions} </p>`;
 
+                            oldContent.appendChild(newDiv) ;
 
-        
-        
-        
-        
-        
-        `
+    }
 
+    if (data.meals.length > 5) {
+        document.getElementById("showAll").style.display = "block" ;
+    }
 
+}
 
+function showAll() {
+    var oldContent = document.getElementByID("displayArea") ;
+    oldContent.innerHTML = "" ;
 
+    for (var i = 0; i < allMeals.length; i++) {
+        var newDiv = document.createElement("div");
+
+        newDiv.innerHTML = `<img scr = "${allMeals[i].strMealThumb}" width = "200">
+                            <h2>${allMeals[i].strMeal} </h2>
+                            <p> Meal ID : ${allMeals[i].idMeal} </p>
+                            <p> Meal Title : ${allMeals[i].strMeal} </p>
+                            <p> Cooking Instruction : ${allMeals[i].strInstructions} </p>`;
+
+                            oldContent.appendChild(newDiv) ;
     }
 
 }
